@@ -33,7 +33,8 @@ Cargo Empire ist ein kostenloses Speditionsspiel für den Browser. Du fängst mi
 - Weitere Standorte eröffnen und ausbauen
 - Personal einstellen, per Anzeige sofort neue Leute finden und Werbung schalten
 - Lkw für Verträge reservieren, der Disponent fährt Vertragstouren immer zuerst
-- Zulassungsservice für neue Lkw mit Kennzeichen, Farbe und Beschriftung
+- Zulassungsservice mit Kennzeichen, Farbe und Beschriftung, beim Kauf oder nachträglich
+- Eigene Kennzeichenreihe mit Wunschbuchstaben, vorn das Kürzel vom Standort
 - Gehälter, Miete und Versicherung werden einmal im Monat abgebucht
 - Ruf-Übersicht mit allen Regeln, letzten Änderungen und nächsten Freischaltungen
 - Finanzübersicht, Rechnungen, Kredite und Geldanlage
