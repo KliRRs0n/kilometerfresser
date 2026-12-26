@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kilometerfresser</title>
-<meta name="description" content="Kilometerfresser: Führe deine eigene Spedition quer durch Europa, in echter Zeit.">
-<meta property="og:title" content="Kilometerfresser"><meta property="og:description" content="Führe deine eigene Spedition quer durch Europa, in echter Zeit.">
+<title>Cargo Empire</title>
+<meta name="description" content="Cargo Empire: Führe deine eigene Spedition quer durch Europa, in echter Zeit.">
+<meta property="og:title" content="Cargo Empire"><meta property="og:description" content="Führe deine eigene Spedition quer durch Europa, in echter Zeit.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fb8'/%3E%3Cpath d='M4 10h15v11H4zM20 13h5l3 4v4h-8z' fill='%23fff'/%3E%3Ccircle cx='9' cy='22' r='3' fill='%231f2733'/%3E%3Ccircle cx='23' cy='22' r='3' fill='%231f2733'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#e3e8ee;--panel:#f8fafc;--ink:#1f2733;--mute:#526073;--line:#c2ccd8;--sign:#f4c430;--accent:#1d5fb8;--sel:#d4e3f8;--red:#b8321f;--card:#fff;--on:#fff;--fill:#1d5fb8;--fillred:#b8321f;--signink:#1f2733;--dis:#8a95a3;--sea:#a9c0d6;--land:#e8ebef;--border:#a2adba;--case:#6f7f92;--lane:#eff3f7;--way:#1d5fb8;--petrol:#0f6b78;--blau:#1d5fb8;--violett:#7a4a9c;--braun:#7a5230;--grau:#66707d;--schwarz:#1b1d1e;--alarm:#b8321f;--works:#c96a00;--cab:#1f2733;--wheel:#000;--sky:#cfdeec;--hill:#b4c1cf;--tar:#59616c;--l0:#e4e9ef;--l1:#f0eee8;--l2:#dce4ed;--l3:#ebe6df;--l4:#e6e9ea;--deep:#8faccb;--shore:#c3d5e6;--rock:#b3b5ba;--snow:#fff;--name:#586475;--seaname:#3d5f80;--side:#1b222d;--sideink:#c6d0dd;--sidemute:#8c9aad;--tilefx:none;--topofx:none;color-scheme:light}
@@ -99,7 +99,7 @@ setLook(look);
 </head>
 <body>
 <aside id="side">
- <h1>Kilometerfresser</h1><div class="firm" id="firm"></div>
+ <h1>Cargo Empire</h1><div class="firm" id="firm"></div>
  <nav id="nav" aria-label="Bereiche"></nav>
 </aside>
 <div id="shell">
@@ -522,14 +522,14 @@ function staffTour(t,late){const d=driverOf(t);if(!d||t.temp)return;mood(d,late<
 const COLORS={petrol:'Petrol',blau:'Blau',violett:'Violett',braun:'Braun',grau:'Grau',schwarz:'Schwarz'},NAMELEN=20;
 const nm=t=>t.name||t.plate,paint=t=>`var(--${t.color||'blau'})`,tag=t=>`<i class="dot" style="background:${paint(t)}"></i>${nm(t)}`,cleanName=(s,n=NAMELEN)=>s.replace(/[<>"&`]/g,'').replace(/\s+/g,' ').slice(0,n);
 const ledgerText=w=>{const t=S.trucks.find(t=>t.name&&w.endsWith(t.plate));return t?w.slice(0,-t.plate.length)+t.name:w};
-let naming=null;const FIRMLEN=30,typing=()=>!!(document.activeElement?.dataset.name||document.activeElement?.dataset.firm||document.activeElement?.id==='cityfind'||document.activeElement?.id==='hqsel'||['frname','chattext','vbname'].includes(document.activeElement?.id)),showFirm=()=>{document.getElementById('firm').textContent=S.firm||'';document.title=(S.setup||view==='start'?'':LABEL[view]+' – ')+(S.firm?S.firm+' – Kilometerfresser':'Kilometerfresser')};
+let naming=null;const FIRMLEN=30,typing=()=>!!(document.activeElement?.dataset.name||document.activeElement?.dataset.firm||document.activeElement?.id==='cityfind'||document.activeElement?.id==='hqsel'||['frname','chattext','vbname'].includes(document.activeElement?.id)),showFirm=()=>{document.getElementById('firm').textContent=S.firm||'';document.title=(S.setup||view==='start'?'':LABEL[view]+' – ')+(S.firm?S.firm+' – Cargo Empire':'Cargo Empire')};
 function nameHTML(t){return`<div class="pick"><label>Name<br><input type="text" data-name="${t.id}" maxlength="${NAMELEN}" value="${t.name||''}" placeholder="${t.plate}" autocomplete="off"></label><div class="acts" role="group" aria-label="Farbe">${Object.entries(COLORS).map(([k,n])=>`<button data-a="color" data-id="${t.id}:${k}" aria-pressed="${(t.color||'blau')===k}"><i class="dot" style="background:var(--${k})"></i>${n}</button>`).join('')}</div></div>`}
 document.addEventListener('input',e=>{if(e.target.dataset?.firm){const v=cleanName(e.target.value.replace(/&/g,'+'),FIRMLEN);if(v!==e.target.value)e.target.value=v;S.firm=v.trim()||undefined;showFirm();save();return}const t=e.target.dataset?.name&&by(S.trucks,e.target.dataset.name);if(!t)return;const v=cleanName(e.target.value);if(v!==e.target.value)e.target.value=v;t.name=v.trim()||undefined;save()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.name){e.preventDefault();const id=e.target.dataset.name;act.naming(id);e.target.blur();render();document.querySelector(`[data-a="naming"][data-id="${id}"]`)?.focus()}});
 // Fahrzeugbilder: selbst gezeichnete Seitenansichten, c = Farbe des Lkw
 const wheel=(x,r=13)=>`<g transform="translate(${x} 91)"><circle r="${r}" fill="#1c2022"/><circle r="${r*.62}" fill="#c9d1d3"/><circle r="${r*.62}" fill="none" stroke="#8b979b" stroke-width="1.5"/><circle r="${r*.22}" fill="#6d787c"/>${[0,60,120,180,240,300].map(a=>`<circle cx="${(Math.cos(a*rad)*r*.42).toFixed(1)}" cy="${(Math.sin(a*rad)*r*.42).toFixed(1)}" r="1.1" fill="#6d787c"/>`).join('')}</g>`;
 const carArt=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M0 14Q0 8 7 7L15 1Q17 0 20 0H33Q36 0 39 3L44 7Q53 8 53 14V17H0Z" fill="${c}"/><path d="M12 7L18 2H25V7ZM27 2H33Q35 2 37 4L40 7H27Z" fill="#cfe3ea"/><circle cx="11" cy="17" r="4.5" fill="#1c2022"/><circle cx="42" cy="17" r="4.5" fill="#1c2022"/><circle cx="11" cy="17" r="2" fill="#c9d1d3"/><circle cx="42" cy="17" r="2" fill="#c9d1d3"/></g>`;
-const firmText=(x,y,w,max)=>{const n=(S.firm||'Kilometerfresser').toUpperCase(),z=Math.min(max,w/n.length/.64);return`<text x="${x}" y="${y+z*.35}" text-anchor="middle" font-size="${z.toFixed(1)}" font-weight="bold" fill="#fff" stroke="#1f2733" stroke-width="2.5" stroke-opacity=".55" paint-order="stroke" stroke-linejoin="round">${n}</text>`};
+const firmText=(x,y,w,max)=>{const n=(S.firm||'Cargo Empire').toUpperCase(),z=Math.min(max,w/n.length/.64);return`<text x="${x}" y="${y+z*.35}" text-anchor="middle" font-size="${z.toFixed(1)}" font-weight="bold" fill="#fff" stroke="#1f2733" stroke-width="2.5" stroke-opacity=".55" paint-order="stroke" stroke-linejoin="round">${n}</text>`};
 const LOADART={solo:()=>'<rect x="180" y="82" width="60" height="6" fill="#2a3033"/><path d="M196 82L202 76H228L234 82Z" fill="#4b565b"/><rect x="200" y="73" width="30" height="4" rx="2" fill="#8b979b"/>',
  plane:c=>`<rect x="14" y="20" width="212" height="60" rx="2" fill="${c}"/><rect x="14" y="20" width="212" height="6" fill="#fff" opacity=".35"/><path d="${Array.from({length:14},(_,i)=>`M${28+i*14.5} 26V76`).join('')}" stroke="#000" stroke-width="2" opacity=".12"/><path d="${Array.from({length:14},(_,i)=>`M${30+i*14.5} 26V76`).join('')}" stroke="#fff" stroke-width="1.2" opacity=".2"/><path d="${Array.from({length:8},(_,i)=>`M${26+i*27} 66V82`).join('')}" stroke="#e8c547" stroke-width="2"/><rect x="14" y="78" width="212" height="6" fill="#3c464a"/>${firmText(120,48,196,24)}`,
  kuehl:c=>`<rect x="14" y="18" width="208" height="64" rx="3" fill="#f3f6f6"/><path d="M14 62H222V74H14Z" fill="${c}"/><path d="M14 54H222V58H14Z" fill="${c}" opacity=".5"/><path d="M14 18H222V23H14Z" fill="#fff"/><path d="M66 18V82M118 18V82M170 18V82" stroke="#c3cdd0" stroke-width="1"/><rect x="222" y="24" width="12" height="32" rx="2" fill="#dbe2e4" stroke="#8b979b"/><path d="M225 30H231M225 34H231M225 38H231M225 42H231" stroke="#6d787c" stroke-width="1.5"/><g stroke="#3f8fc4" stroke-width="2.4" stroke-linecap="round">${[0,60,120].map(a=>`<path d="M44 26V50M40 29L44 33L48 29M40 47L44 43L48 47" fill="none" transform="rotate(${a} 44 38)"/>`).join('')}</g><rect x="14" y="80" width="212" height="5" fill="#3c464a"/>`,
@@ -554,7 +554,7 @@ const mkTruck=(type,cond,city,mod)=>({tank:(TANK[type==='klein'?type:mod]||800)/
 function fresh(home='Frankfurt'){S={setup:1,hq:home,fame:10,ad:null,id:1,nr:11,t:dayMin(),real0:(minute()-dayMin())*6e4,skips:[],cash:START,start:START,loan:0,rep:50,fuel:1.62,trucks:[],trailers:[],drivers:[],pool:[],offers:[],orders:{},ledger:[],log:[],done:0,late:0,cities:{},depots:[{city:home,lvl:1}],over:false,guide:0,tour:false,seen:{},goals:{},bon:1,road:0,inv:newInv(),streak:0,hist:[[dayMin(),START]]};S.days={[dayKey()]:0};
  const d=mkDriver();S.drivers.push(d);const t=mkTruck('plane',82,home,'fern');t.driver=d.id;S.trucks.push(t);S.trailers.push(mkTrailer('plane',home,t.id));
  S.office=[];S.bills=[];S.trips=[];S.mails=[];finSeed();for(let i=0;i<3;i++)mkApp('fahrer');Object.keys(JOBS).forEach(mkApp);for(let i=0;i<90&&(S.offers.length<26||S.offers.filter(o=>fits(t,o)).length<4);i++)offer();S.local=1;fillLocal();
- seedDeals();seedTraffic();say('Willkommen bei Kilometerfresser. Such dir einen Frachtbrief aus, die Uhr läuft schon.')}
+ seedDeals();seedTraffic();say('Willkommen bei Cargo Empire. Such dir einen Frachtbrief aus, die Uhr läuft schon.')}
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.trucks)fresh();else migrate()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function say(m){S.log.unshift([S.t,m]);S.log.length=Math.min(S.log.length,30);dirty=true}
@@ -715,7 +715,7 @@ function mailHour(){for(const m of S.mails)if(openMail(m)&&!m.ask&&m.d.until<=S.
 function signDeal(c){Object.assign(c,{start:S.t,made:0,ok:0,bad:0});S.contracts.push(c);say(`Vertrag mit ${c.client} unterschrieben: ${total(c)} Touren in ${c.weeks} Wochen.`);contractHour()}
 function seedDeals(){S.contracts=[];S.deals=[];S.clean=0;for(let i=0;i<3;i++)newDeal()}
 
-// Fahrzeit inklusive 45-min-Pause nach 4,5 h und 11 h Ruhe nach 9 h Kilometerfresser
+// Fahrzeit inklusive 45-min-Pause nach 4,5 h und 11 h Ruhe nach 9 h Fahrt
 function elapsed(min,c){let e=0;while(min>0){const step=Math.min(min,270-c.since,540-c.drive);min-=step;e+=step;c.since+=step;c.drive+=step;if(c.drive>=540){e+=660;c.drive=c.since=0}else if(c.since>=270){e+=45;c.since=0}}return e}
 // Leer braucht ein Zug gut ein Fünftel weniger, voll beladen etwas mehr als im Schnitt
 const loadF=(k,tons)=>k==='solo'?1:.78+.3*tons/TYPES[k].cap;
@@ -1047,7 +1047,7 @@ const alerts=()=>S.drivers.filter(d=>d.ask||d.notice||isSick(d)&&truckOf(d)&&!tr
 let pending=null,fileMsg='';
 const exportText=()=>JSON.stringify({spiel:'rampe7',version:1,stand:S});
 function checkSave(text){let d;try{d=JSON.parse(text)}catch(e){throw Error('Die Datei ist kein lesbarer Spielstand.')}
- if(!d||d.spiel!=='rampe7'||!d.stand)throw Error('Die Datei stammt nicht aus Kilometerfresser.');if(d.version!==1)throw Error('Die Datei stammt aus einer neueren Version des Spiels.');
+ if(!d||d.spiel!=='rampe7'||!d.stand)throw Error('Die Datei stammt nicht aus Cargo Empire.');if(d.version!==1)throw Error('Die Datei stammt aus einer neueren Version des Spiels.');
  const s=d.stand,bad=()=>{throw Error('Der Spielstand in der Datei ist beschädigt.')},has=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k),need=x=>x||bad(),city=n=>need(has(C,n));
  (function scan(v){if(typeof v==='string')need(!/[<>"&`]/.test(v));else if(v&&typeof v==='object')Object.values(v).forEach(scan)})(s);
  for(const k of['t','cash','loan','rep','fuel','id','nr','done'])need(Number.isFinite(s[k]));for(const k of['trucks','drivers','pool','offers','ledger','log'])need(Array.isArray(s[k]));need(s.orders&&typeof s.orders==='object');
@@ -1229,7 +1229,7 @@ let formOpen=false;document.addEventListener('toggle',e=>{if(e.target.dataset?.k
 let hqPick='Frankfurt',formPick='einzel';const landOf=c=>Object.keys(LANDS).find(l=>LANDS[l][1].split(' ').includes(c));
 function drawSetup(){const e=document.getElementById('setup'),on=!!S.setup;for(const i of['side','shell'])document.getElementById(i).inert=on;if(e.hidden!==!on&&on)setTimeout(()=>e.scrollTo(0,0));e.hidden=!on;if(!on){e.innerHTML='';return}
  const[hx,hy]=xy(hqPick),w=hqPick.length*15+22,lx=Math.max(4,Math.min(MW-w-4,hx-w/2)),l=landOf(hqPick),near=area(hqPick).length-1;
- e.innerHTML=`<div><h1>Kilometerfresser</h1><h2>Gründe deine Spedition</h2><p style="margin:0;max-width:70ch">Du startest mit ${eur(START)}, einer Zugmaschine mit Planenauflieger und jemandem am Steuer. Die Gründung bezahlst du vom Startgeld.</p><div class="found"><div class="box"><label>Name deiner Firma, wenn du magst<br><input type="text" data-firm="1" maxlength="${FIRMLEN}" value="${S.firm||''}" autocomplete="off"></label>
+ e.innerHTML=`<div><h1>Cargo Empire</h1><h2>Gründe deine Spedition</h2><p style="margin:0;max-width:70ch">Du startest mit ${eur(START)}, einer Zugmaschine mit Planenauflieger und jemandem am Steuer. Die Gründung bezahlst du vom Startgeld.</p><div class="found"><div class="box"><label>Name deiner Firma, wenn du magst<br><input type="text" data-firm="1" maxlength="${FIRMLEN}" value="${S.firm||''}" autocomplete="off"></label>
  <label style="display:block;margin-top:14px">Firmensitz<br><select id="hqsel">${Object.keys(LANDS).sort((a,b)=>a.localeCompare(b,'de')).map(l=>`<optgroup label="${l}">${LANDS[l][1].split(' ').sort((a,b)=>a.localeCompare(b,'de')).map(c=>`<option ${c===hqPick?'selected':''}>${c}</option>`).join('')}</optgroup>`).join('')}</select></label>
  <div class="pick" style="margin-top:14px"><b>${hqPick}</b><div class="mute">${near?near:'Keine'} weitere ${near<2?'Stadt':'Städte'} im Umkreis von ${RADIUS} km. Maut in ${l==='Schweiz'?'der Schweiz':l==='Slowakei'?'der Slowakei':l==='Türkei'?'der Türkei':l==='Niederlande'?'den Niederlanden':l==='Baltikum'?'den baltischen Ländern':l}: ${Math.round(rate[hqPick]*100)} ct je km. Diesel: ${euroL(diesel[hqPick])} je Liter.</div></div><p class="mute" style="margin:8px 0 0">Am Firmensitz stehen deine Lkw, dort ist die Wartung günstiger, und aus der Umgebung kommen Stammkunden. In der Mitte Europas sind die Wege kürzer. Weitere Standorte kannst du später eröffnen.</p>
  <div style="margin-top:14px">Rechtsform</div><div class="acts" style="margin-top:6px" role="group" aria-label="Rechtsform">${Object.entries(FORMS).map(([k,f])=>`<button data-a="form" data-id="${k}" aria-pressed="${formPick===k}">${f.n}, ${eur(costOf(k))}</button>`).join('')}</div>
@@ -1270,7 +1270,7 @@ const act={guide(v){if(v==='next')S.guide=Math.min(STEPS.length-1,S.guide+1);els
  maildel(i){S.mails=S.mails.filter(m=>m.id!==+i||openMail(m))},
  quit(i){const c=by(S.contracts,i);if(!c)return;if(closeArm!=='v'+c.id){closeArm='v'+c.id;return}closeArm='';endContract(c);book('Vertrag gekündigt '+c.client,-c.fine*2);S.rep=Math.max(0,S.rep-4);say(`Du hast den Vertrag mit ${c.client} gekündigt.`)},
  tours(){view='dispo';region='*';setFind('')},
- export(){const u=URL.createObjectURL(new Blob([exportText()],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`kilometerfresser-tag-${day(S.t)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);pending=null;fileMsg='Die Datei sollte jetzt bei deinen Downloads liegen.'},
+ export(){const u=URL.createObjectURL(new Blob([exportText()],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`cargo-empire-tag-${day(S.t)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);pending=null;fileMsg='Die Datei sollte jetzt bei deinen Downloads liegen.'},
  import(){fileMsg='';pickFile()},usefile(){useSave()},dropfile(){pending=null;fileMsg=''},
  sort(k){const s=sorting();S.sort=!Object.hasOwn(SORTS,k)?null:{k,dir:s&&s.k===k?-s.dir:SORTS[k][1]}},
  mapkind(k){if(k!=='bild'&&!Object.hasOwn(MAPS,k)||k===mapKind)return;const px=V.x+MW/V.k/2,py=V.y+MH/V.k/2;mapKind=k;tileFail=false;dropTiles();zoomAt(1,px,py);try{localStorage.setItem(KEY+'-karte',mapKind)}catch(e){}drawTiles()},

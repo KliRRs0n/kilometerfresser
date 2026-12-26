@@ -1,4 +1,4 @@
-# Kilometerfresser
+# Cargo Empire
 
 Führe deine eigene Spedition quer durch Europa, in echter Zeit. Läuft direkt im Browser, der Spielstand bleibt auf deinem Gerät. Mit einem freiwilligen Konto spielst du auf jedem Gerät weiter.
 
