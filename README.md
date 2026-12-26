@@ -25,7 +25,7 @@ Cargo Empire ist ein kostenloses Speditionsspiel für den Browser. Du fängst mi
 
 - Fünf Zugmaschinen und sechs Auflieger, einzeln kaufen und kombinieren, dazu ein Zwölftonner
 - Werkstatt mit Umbauten, zum Beispiel Spritsparreifen oder größerer Tank
-- Lkw benennen und in deiner Farbe lackieren
+- Lkw benennen, mit eigenem Kennzeichen versehen und in deiner Farbe lackieren
 
 ### 🏢 Firma
 
