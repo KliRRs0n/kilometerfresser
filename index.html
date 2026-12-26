@@ -24,7 +24,7 @@ body{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
 h1{font-size:18px;margin:0 16px;background:#1d5fb8;color:#fff;border:2px solid #fff;outline:3px solid #1d5fb8;border-radius:5px;padding:5px 8px;text-align:center;white-space:nowrap}
 .firm{font-size:15px;margin:14px 18px 0;color:#fff;overflow-wrap:anywhere}.firm:empty{display:none}
 #nav h2{font-size:13px;font-weight:normal;color:var(--sidemute);margin:20px 18px 5px}
-.kofi{display:block;margin:20px 14px 0;padding:9px 10px;border:1px solid #ffffff40;border-radius:6px;color:#fff;text-align:center;text-decoration:none}.kofi:hover{background:#ffffff14}.kofi:focus-visible{outline:2px solid #9cc6ff;outline-offset:2px}
+.kofi{display:block;margin:12px 14px 2px;padding:8px 4px;font-size:13px;white-space:nowrap;border:1px solid #ffffff40;border-radius:6px;color:#fff;text-align:center;text-decoration:none}.kofi:hover{background:#ffffff14}.kofi:focus-visible{outline:2px solid #9cc6ff;outline-offset:2px}
 #nav{display:block}#nav button{display:flex;align-items:center;gap:11px;width:100%;border:0;border-left:4px solid transparent;border-radius:0;background:none;padding:8px 14px;min-height:40px;text-align:left}#nav button:hover{background:#ffffff14;color:#fff}#nav [aria-current=page]{background:#2a66bd;border-left-color:#fff;color:#fff}#nav button:focus-visible{outline-color:#9cc6ff;outline-offset:-3px}
 #nav svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#nav i{margin-left:auto;font-style:normal;background:#b8321f;color:#fff;border-radius:10px;padding:0 8px;font-size:13px}
 @media(min-width:901px) and (pointer:fine){#nav h2{margin-top:12px;margin-bottom:3px}#nav button{padding-block:5px;min-height:34px}}
@@ -100,8 +100,10 @@ setLook(look);
 </head>
 <body>
 <aside id="side">
- <h1>Cargo Empire</h1><div class="firm" id="firm"></div>
- <nav id="nav" aria-label="Bereiche"></nav><a class="kofi" href="https://ko-fi.com/pxpaule" target="_blank" rel="noopener">☕ Spendier mir einen Kaffee</a>
+ <h1>Cargo Empire</h1>
+ <a class="kofi" href="https://ko-fi.com/pxpaule" target="_blank" rel="noopener">☕ Spendier mir einen Kaffee</a>
+ <div class="firm" id="firm"></div>
+ <nav id="nav" aria-label="Bereiche"></nav>
 </aside>
 <div id="shell">
 <header>
