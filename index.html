@@ -24,6 +24,7 @@ body{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
 h1{font-size:18px;margin:0 16px;background:#1d5fb8;color:#fff;border:2px solid #fff;outline:3px solid #1d5fb8;border-radius:5px;padding:5px 8px;text-align:center;white-space:nowrap}
 .firm{font-size:15px;margin:14px 18px 0;color:#fff;overflow-wrap:anywhere}.firm:empty{display:none}
 #nav h2{font-size:13px;font-weight:normal;color:var(--sidemute);margin:20px 18px 5px}
+.kofi{display:block;margin:20px 14px 0;padding:9px 10px;border:1px solid #ffffff40;border-radius:6px;color:#fff;text-align:center;text-decoration:none}.kofi:hover{background:#ffffff14}.kofi:focus-visible{outline:2px solid #9cc6ff;outline-offset:2px}
 #nav{display:block}#nav button{display:flex;align-items:center;gap:11px;width:100%;border:0;border-left:4px solid transparent;border-radius:0;background:none;padding:8px 14px;min-height:40px;text-align:left}#nav button:hover{background:#ffffff14;color:#fff}#nav [aria-current=page]{background:#2a66bd;border-left-color:#fff;color:#fff}#nav button:focus-visible{outline-color:#9cc6ff;outline-offset:-3px}
 #nav svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#nav i{margin-left:auto;font-style:normal;background:#b8321f;color:#fff;border-radius:10px;padding:0 8px;font-size:13px}
 @media(min-width:901px) and (pointer:fine){#nav h2{margin-top:12px;margin-bottom:3px}#nav button{padding-block:5px;min-height:34px}}
@@ -100,7 +101,7 @@ setLook(look);
 <body>
 <aside id="side">
  <h1>Cargo Empire</h1><div class="firm" id="firm"></div>
- <nav id="nav" aria-label="Bereiche"></nav>
+ <nav id="nav" aria-label="Bereiche"></nav><a class="kofi" href="https://ko-fi.com/pxpaule" target="_blank" rel="noopener">☕ Spendier mir einen Kaffee</a>
 </aside>
 <div id="shell">
 <header>
@@ -995,7 +996,7 @@ const pages={
  verkehr(){return trafficPage()},finanzen(){return finPage()},rechnungen(){return billPage()},freunde(){return friendPage()},fahrten(){return tripPage()},postfach(){return mailPage()},
  kunden(){return clientsHTML()},
  werbung(){return adHTML()},
- start(){return dashHTML()},
+ start(){return dashHTML()+'<p class="mute" style="margin-top:18px">Cargo Empire ist kostenlos. Wenn es dir gefällt, <a href="https://ko-fi.com/pxpaule" target="_blank" rel="noopener">spendier mir einen Kaffee auf Ko-fi</a>.</p>'},
  touren(){return tourPage()},
  fuhrpark(){return`<div class="row"><h2>Deine Lkw</h2>${btn('view','haendler','Zum Händler','go')}</div><div class="cards">${S.trucks.map(t=>{const T=TYPES[t.type],d=S.drivers.find(x=>x.id===t.driver),free=S.drivers.filter(x=>!isSick(x)&&!truckOf(x)),cost=repCost(t);return`<div class="box" id="lkw-${t.id}"><div class="row"><b>${tag(t)}</b><span>${rigText(t.type)}</span></div>${rigPic(t)}<div class="mute">${t.mod?MODELS[t.mod].n+'. ':''}${t.name?t.plate+', ':''}${status(t)}</div><div style="margin-top:8px">Zustand ${Math.round(t.cond)} %</div><div class="meter ${t.cond<55?'low':''}"><i style="width:${t.cond}%"></i></div>${tankHTML(t)}${trailerHTML(t)}Stellplatz: ${t.home}<div class="acts" style="margin:8px 0" role="group" aria-label="Routenwahl">${[['schnell','Schnellste Route'],['maut','Maut meiden']].map(([k,n])=>`<button data-a="route" data-id="${t.id}:${k}" aria-pressed="${(t.route||'schnell')===k}">${n}</button>`).join('')}</div><div class="acts" style="margin:0 0 8px">${btn('naming',t.id,naming===t.id?'Fertig':'Name und Farbe')}</div>${naming===t.id?nameHTML(t):''}Am Steuer: ${d?d.name+(isSick(d)?t.temp?' (krank, Aushilfe fährt)':' (krank)':''):'niemand'}<div class="acts">${btn('repair',t.id,`Warten für ${eur(cost)}`,'',!!busy(t)||t.cond>topCond(t)-2)}${btn('go','werk:'+t.id,'In die Werkstatt')}${d?btn('unseat',t.id,'Fahrer absetzen','',!!busy(t)):free.map(x=>btn('seat',t.id+':'+x.id,x.name+' einsetzen','go')).join('')}${btn('sell',t.id,closeArm==='s'+t.id?'Wirklich verkaufen':`${trailerOf(t)?'Mit Auflieger verkaufen':'Verkaufen'} für ${eur(value(t))}`,'',!!busy(t))}${S.depots.filter(x=>x.city!==t.home&&room(x.city)>0).map(x=>btn('home',t.id+':'+x.city,'Stellplatz nach '+x.city)).join('')}</div></div>`}).join('')||'<p>Du hast gerade keinen Lkw. Beim Händler bekommst du einen neuen.</p>'}</div>
  ${trailersHTML()}${fotoHTML()}`},
