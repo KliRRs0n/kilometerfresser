@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lenkzeit</title>
-<meta name="description" content="Lenkzeit: Führe deine eigene Spedition quer durch Europa, in echter Zeit.">
-<meta property="og:title" content="Lenkzeit"><meta property="og:description" content="Führe deine eigene Spedition quer durch Europa, in echter Zeit.">
+<title>Kilometerfresser</title>
+<meta name="description" content="Kilometerfresser: Führe deine eigene Spedition quer durch Europa, in echter Zeit.">
+<meta property="og:title" content="Kilometerfresser"><meta property="og:description" content="Führe deine eigene Spedition quer durch Europa, in echter Zeit.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f4c430'/%3E%3Cpath d='M4 10h15v11H4zM20 13h5l3 4v4h-8z' fill='%2316302d'/%3E%3Ccircle cx='9' cy='22' r='3'/%3E%3Ccircle cx='23' cy='22' r='3'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#dde5e1;--panel:#f7faf8;--ink:#16302d;--mute:#4e6762;--line:#b9c8c2;--sign:#f4c430;--green:#17614f;--red:#b8321f;--road:#8fa59d;--card:#fff;--on:#fff;--fill:#17614f;--fillred:#b8321f;--signink:#16302d;--dis:#8a9b96;--sea:#a9c4cc;--land:#e9eee6;--border:#a3b3a8;--case:#6f8a82;--lane:#eef4f1;--way:#17614f;--petrol:#17614f;--blau:#2563a8;--violett:#7a4a9c;--braun:#7a5230;--grau:#66737a;--schwarz:#1b1d1e;--alarm:#b8321f;--works:#c96a00;--cab:#16302d;--wheel:#000;--sky:#cfe2ea;--hill:#b9cfb4;--tar:#596468;--l0:#e6edd9;--l1:#f1eedb;--l2:#dfe9dc;--l3:#efe6d6;--l4:#e9efe6;--deep:#8fb4c2;--shore:#c3dbe0;--rock:#b9b59c;--snow:#fff;--name:#5b6d5f;--seaname:#3f6675;--tilefx:none;color-scheme:light}
@@ -47,7 +47,7 @@ main{padding:16px 18px;max-width:1700px;margin:auto}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin-bottom:22px}
 .meter{height:7px;background:var(--bg);border-radius:4px;margin:4px 0 10px;overflow:hidden}.meter i{display:block;height:100%;background:var(--green)}.meter.low i{background:var(--red)}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px;margin-bottom:10px}.charts h2{margin:0}.chart{position:relative;margin-top:8px;touch-action:pan-y}.chart svg{display:block;width:100%;height:auto}.chart text{font:12px Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;fill:var(--mute)}.tip{position:absolute;top:0;background:var(--ink);color:var(--on);border-radius:4px;padding:4px 8px;font-size:13px;white-space:nowrap;pointer-events:none}
-.dot{display:inline-block;width:11px;height:11px;border-radius:3px;border:1px solid var(--line);margin-right:6px;vertical-align:-1px}input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--mute);border-radius:4px;padding:6px 9px;width:100%;max-width:260px;margin-top:3px}input:focus-visible{outline:3px solid var(--green);outline-offset:1px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;border:1px solid var(--line);margin-right:6px;vertical-align:-1px}input[type=text],input[type=password]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--mute);border-radius:4px;padding:6px 9px;width:100%;max-width:260px;margin-top:3px}input:focus-visible{outline:3px solid var(--green);outline-offset:1px}
 .sum td{font-weight:bold;border-top:2px solid var(--ink)}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}td:last-child,th:last-child,.num{text-align:right;white-space:nowrap}
 .acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
 #log{list-style:none;margin:0;padding:0;font-size:13px}#log li{padding:4px 0;border-top:1px solid var(--line)}
@@ -59,7 +59,9 @@ main{padding:16px 18px;max-width:1700px;margin:auto}
 header{position:sticky;top:0;z-index:20}
 #todo{flex:1 1 70%;min-width:0;display:flex;gap:7px;align-items:center;min-height:32px;overflow-x:auto;white-space:nowrap}#todo button{flex:none;padding:3px 10px}#todo .urgent{border-color:var(--red);color:var(--red)}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;max-width:min(92vw,560px);background:var(--ink);color:var(--on);padding:10px 16px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity .2s}#toast.show{opacity:1}
-#over{z-index:40}.flash{outline:3px solid var(--green);outline-offset:2px}
+#over,#veil{z-index:40}#veil{position:fixed;inset:0;background:#16302de0;display:grid;place-items:center;padding:20px}#veil[hidden]{display:none}
+dialog{background:var(--panel);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:18px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#16302dc0}dialog label{display:block;margin-top:12px}dialog input[type=text],dialog input[type=password]{max-width:none;min-height:42px;font-size:16px}dialog .acts{margin-top:14px}dialog .acts button{min-height:40px}dialog label.show{margin-top:8px}dialog #kontoerr{margin:12px 0 0}dialog #kontoerr:empty{display:none}.code{font-size:21px;font-weight:bold;letter-spacing:.06em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px;text-align:center;user-select:all}
+.flash{outline:3px solid var(--green);outline-offset:2px}
 .tbtn{border:0;background:none;padding:2px 0;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--mute)}.tbtn[aria-pressed=true]{padding:2px 6px}
 #trucks g{cursor:pointer}
 #tiles{filter:var(--tilefx)}#map.osm #base,#map.osm #lands{display:none}#map.osm .road{opacity:.5}#map.osm #night{opacity:.6}
@@ -79,11 +81,11 @@ setLook(look);
 </head>
 <body>
 <header>
- <h1>Lenkzeit</h1><div class="firm" id="firm"></div>
+ <h1>Kilometerfresser</h1><div class="firm" id="firm"></div>
  <nav id="nav" aria-label="Bereiche"></nav>
  <div class="stats" id="stats"></div>
  <div id="todo" role="group" aria-label="Zu erledigen"></div>
- <div class="speed" id="speed" role="group" aria-label="Ton"></div>
+ <div class="speed" id="speed" role="group" aria-label="Konto und Ton"></div>
 </header>
 <main>
  <section id="away" class="box" style="margin-bottom:16px" aria-label="Seit deinem letzten Besuch" hidden></section>
@@ -100,6 +102,8 @@ setLook(look);
 </main>
 <div id="toast" role="status"></div>
 <div id="over" hidden><div class="box" style="max-width:420px"><h2>Die Bank zieht den Stecker</h2><p>Dein Konto ist mehr als 15.000 € im Minus. Die Lkw stehen, die Rampe ist zu.</p><button class="go" data-a="reset2">Neu anfangen</button></div></div>
+<div id="veil" hidden></div>
+<dialog id="konto" aria-labelledby="kontotitle"></dialog>
 <script>
 'use strict';
 // Ländergrenzen: Natural Earth (gemeinfrei), 1:50 Mio., Mercator-Ausschnitt
@@ -428,14 +432,14 @@ function staffTour(t,late){const d=driverOf(t);if(!d||t.temp)return;mood(d,late<
 const COLORS={petrol:'Petrol',blau:'Blau',violett:'Violett',braun:'Braun',grau:'Grau',schwarz:'Schwarz'},NAMELEN=20;
 const nm=t=>t.name||t.plate,paint=t=>`var(--${t.color||'petrol'})`,tag=t=>`<i class="dot" style="background:${paint(t)}"></i>${nm(t)}`,cleanName=(s,n=NAMELEN)=>s.replace(/[<>"&`]/g,'').replace(/\s+/g,' ').slice(0,n);
 const ledgerText=w=>{const t=S.trucks.find(t=>t.name&&w.endsWith(t.plate));return t?w.slice(0,-t.plate.length)+t.name:w};
-let naming=null;const FIRMLEN=30,typing=()=>!!(document.activeElement?.dataset.name||document.activeElement?.dataset.firm||document.activeElement?.id==='cityfind'),showFirm=()=>{document.getElementById('firm').textContent=S.firm||'';document.title=S.firm?S.firm+' – Lenkzeit':'Lenkzeit'};
+let naming=null;const FIRMLEN=30,typing=()=>!!(document.activeElement?.dataset.name||document.activeElement?.dataset.firm||document.activeElement?.id==='cityfind'),showFirm=()=>{document.getElementById('firm').textContent=S.firm||'';document.title=S.firm?S.firm+' – Kilometerfresser':'Kilometerfresser'};
 function nameHTML(t){return`<div class="pick"><label>Name<br><input type="text" data-name="${t.id}" maxlength="${NAMELEN}" value="${t.name||''}" placeholder="${t.plate}" autocomplete="off"></label><div class="acts" role="group" aria-label="Farbe">${Object.entries(COLORS).map(([k,n])=>`<button data-a="color" data-id="${t.id}:${k}" aria-pressed="${(t.color||'petrol')===k}"><i class="dot" style="background:var(--${k})"></i>${n}</button>`).join('')}</div></div>`}
 document.addEventListener('input',e=>{if(e.target.dataset?.firm){const v=cleanName(e.target.value.replace(/&/g,'+'),FIRMLEN);if(v!==e.target.value)e.target.value=v;S.firm=v.trim()||undefined;showFirm();save();return}const t=e.target.dataset?.name&&by(S.trucks,e.target.dataset.name);if(!t)return;const v=cleanName(e.target.value);if(v!==e.target.value)e.target.value=v;t.name=v.trim()||undefined;save()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.name){e.preventDefault();const id=e.target.dataset.name;act.naming(id);e.target.blur();render();document.querySelector(`[data-a="naming"][data-id="${id}"]`)?.focus()}});
 // Fahrzeugbilder: selbst gezeichnete Seitenansichten, c = Farbe des Lkw
 const wheel=(x,r=13)=>`<g transform="translate(${x} 91)"><circle r="${r}" fill="#1c2022"/><circle r="${r*.62}" fill="#c9d1d3"/><circle r="${r*.62}" fill="none" stroke="#8b979b" stroke-width="1.5"/><circle r="${r*.22}" fill="#6d787c"/>${[0,60,120,180,240,300].map(a=>`<circle cx="${(Math.cos(a*rad)*r*.42).toFixed(1)}" cy="${(Math.sin(a*rad)*r*.42).toFixed(1)}" r="1.1" fill="#6d787c"/>`).join('')}</g>`;
 const carArt=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M0 14Q0 8 7 7L15 1Q17 0 20 0H33Q36 0 39 3L44 7Q53 8 53 14V17H0Z" fill="${c}"/><path d="M12 7L18 2H25V7ZM27 2H33Q35 2 37 4L40 7H27Z" fill="#cfe3ea"/><circle cx="11" cy="17" r="4.5" fill="#1c2022"/><circle cx="42" cy="17" r="4.5" fill="#1c2022"/><circle cx="11" cy="17" r="2" fill="#c9d1d3"/><circle cx="42" cy="17" r="2" fill="#c9d1d3"/></g>`;
-const firmText=(x,y,w,max)=>{const n=(S.firm||'Lenkzeit').toUpperCase(),z=Math.min(max,w/n.length/.64);return`<text x="${x}" y="${y+z*.35}" text-anchor="middle" font-size="${z.toFixed(1)}" font-weight="bold" fill="#fff" stroke="#16302d" stroke-width="2.5" stroke-opacity=".55" paint-order="stroke" stroke-linejoin="round">${n}</text>`};
+const firmText=(x,y,w,max)=>{const n=(S.firm||'Kilometerfresser').toUpperCase(),z=Math.min(max,w/n.length/.64);return`<text x="${x}" y="${y+z*.35}" text-anchor="middle" font-size="${z.toFixed(1)}" font-weight="bold" fill="#fff" stroke="#16302d" stroke-width="2.5" stroke-opacity=".55" paint-order="stroke" stroke-linejoin="round">${n}</text>`};
 const LOADART={
  plane:c=>`<rect x="14" y="20" width="212" height="60" rx="2" fill="${c}"/><rect x="14" y="20" width="212" height="6" fill="#fff" opacity=".35"/><path d="${Array.from({length:14},(_,i)=>`M${28+i*14.5} 26V76`).join('')}" stroke="#000" stroke-width="2" opacity=".12"/><path d="${Array.from({length:14},(_,i)=>`M${30+i*14.5} 26V76`).join('')}" stroke="#fff" stroke-width="1.2" opacity=".2"/><path d="${Array.from({length:8},(_,i)=>`M${26+i*27} 66V82`).join('')}" stroke="#e8c547" stroke-width="2"/><rect x="14" y="78" width="212" height="6" fill="#3c464a"/>${firmText(120,48,196,24)}`,
  kuehl:c=>`<rect x="14" y="18" width="208" height="64" rx="3" fill="#f3f6f6"/><path d="M14 62H222V74H14Z" fill="${c}"/><path d="M14 54H222V58H14Z" fill="${c}" opacity=".5"/><path d="M14 18H222V23H14Z" fill="#fff"/><path d="M66 18V82M118 18V82M170 18V82" stroke="#c3cdd0" stroke-width="1"/><rect x="222" y="24" width="12" height="32" rx="2" fill="#dbe2e4" stroke="#8b979b"/><path d="M225 30H231M225 34H231M225 38H231M225 42H231" stroke="#6d787c" stroke-width="1.5"/><g stroke="#3f8fc4" stroke-width="2.4" stroke-linecap="round">${[0,60,120].map(a=>`<path d="M44 26V50M40 29L44 33L48 29M40 47L44 43L48 47" fill="none" transform="rotate(${a} 44 38)"/>`).join('')}</g><rect x="14" y="80" width="212" height="5" fill="#3c464a"/>`,
@@ -453,7 +457,7 @@ const mkTruck=(type,cond,city)=>({id:S.id++,home:city,plate:'LZ · '+(S.nr++),ty
 function fresh(){S={id:1,nr:11,t:dayMin(),real0:(minute()-dayMin())*6e4,skips:[],cash:START,start:START,loan:0,rep:50,fuel:1.62,trucks:[],drivers:[],pool:[],offers:[],orders:{},ledger:[],log:[],done:0,late:0,cities:{},depots:[{city:'Frankfurt',lvl:1}],over:false,guide:0,tour:false,seen:{},goals:{},streak:0,hist:[[dayMin(),START]]};
  const d=mkDriver();S.drivers.push(d);const t=mkTruck('plane',82,'Frankfurt');t.driver=d.id;S.trucks.push(t);
  for(let i=0;i<3;i++)S.pool.push(mkDriver());for(let i=0;i<40&&(S.offers.length<7||S.offers.filter(o=>fits(t,o)).length<4);i++)offer();
- seedDeals();seedTraffic();say('Willkommen bei Lenkzeit. Such dir einen Frachtbrief aus, die Uhr läuft schon.')}
+ seedDeals();seedTraffic();say('Willkommen bei Kilometerfresser. Such dir einen Frachtbrief aus, die Uhr läuft schon.')}
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.trucks)fresh();else migrate()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function say(m){S.log.unshift([S.t,m]);S.log.length=Math.min(S.log.length,30);dirty=true}
@@ -506,7 +510,7 @@ function contractTour(o,late,missed){const c=o.c&&S.contracts.find(x=>x.id===o.c
 function endContract(c){S.contracts=S.contracts.filter(x=>x!==c);S.offers=S.offers.filter(o=>o.c!==c.id)}
 function seedDeals(){S.contracts=[];S.deals=[];S.clean=0;for(let i=0;i<3;i++)newDeal()}
 
-// Fahrzeit inklusive 45-min-Pause nach 4,5 h und 11 h Ruhe nach 9 h Lenkzeit
+// Fahrzeit inklusive 45-min-Pause nach 4,5 h und 11 h Ruhe nach 9 h Kilometerfresser
 function elapsed(min,c){let e=0;while(min>0){const step=Math.min(min,270-c.since,540-c.drive);min-=step;e+=step;c.since+=step;c.drive+=step;if(c.drive>=540){e+=660;c.drive=c.since=0}else if(c.since>=270){e+=45;c.since=0}}return e}
 function plan(t,extra){let at=stuck(t)?Math.max(S.t+t.wait,driverOf(t).sick):S.t+t.wait,pos=t.city;const c={drive:t.drive,since:t.since},out=[];if(t.wait&&t.why==='Nachtruhe')c.drive=c.since=0;else if(t.wait&&t.why==='Pause')c.since=0;
  if(t.job){const j=t.job,o=S.orders[j.o],start=S.t,tour=()=>elapsed(route(o.from,o.to,t.route,true).min,c);if(j.phase==='hin'){at+=elapsed(restMin(j),c)+LOAD;at+=tour()}else if(j.phase==='laden')at+=j.left+tour();else if(j.phase==='tour')at+=elapsed(restMin(j),c);
@@ -667,9 +671,9 @@ const pages={
   <div class="acts">${btn('bonus',d.id,S.t-d.bonus<7*1440?'Prämie erst nächste Woche wieder':`Prämie zahlen, ${eur(BONUS)}`,'',S.t-d.bonus<7*1440)}${btn('fire',d.id,closeArm==='f'+d.id?'Wirklich entlassen':'Entlassen','',ill||!!(t&&busy(t)))}</div></div>`}).join('')||'<p>Noch niemand im Team. Stell unten jemanden ein.</p>'}</div>
  <h2>Suchen Arbeit</h2><div class="cards">${S.pool.map(d=>`<div class="box">${person(d)}<div class="acts">${btn('hire',d.id,'Einstellen','go')}</div></div>`).join('')}</div>`},
  kasse(){checkGoals();const have=k=>GOALS[k].filter(g=>g[0]in S.goals).length;
- return`<div class="two"><div><div class="box" style="margin-bottom:14px"><h2>Deine Firma</h2><label>Firmenname<br><input type="text" data-firm="1" maxlength="${FIRMLEN}" value="${S.firm||''}" placeholder="Noch ohne Namen" autocomplete="off"></label><div style="margin-top:12px">Darstellung</div><div class="acts" role="group" aria-label="Darstellung">${[['auto','Wie mein Gerät'],['hell','Hell'],['dunkel','Dunkel']].map(([k,n])=>`<button data-a="look" data-id="${k}" aria-pressed="${look===k}">${n}</button>`).join('')}</div></div><div class="box"><h2>Bank</h2><p>Offener Kredit: <b>${eur(S.loan)}</b> von höchstens 100.000 €. Zinsen: ${eur(S.loan*.0006)} am Tag.</p><div class="acts">${btn('loan',10000,'10.000 € leihen','',S.loan>=100000)}${btn('loan',-10000,'10.000 € tilgen','',S.loan<10000||S.cash<10000)}</div></div>
+ return`<div class="two"><div>${kontoHTML()}<div class="box" style="margin-bottom:14px"><h2>Deine Firma</h2><label>Firmenname<br><input type="text" data-firm="1" maxlength="${FIRMLEN}" value="${S.firm||''}" placeholder="Noch ohne Namen" autocomplete="off"></label><div style="margin-top:12px">Darstellung</div><div class="acts" role="group" aria-label="Darstellung">${[['auto','Wie mein Gerät'],['hell','Hell'],['dunkel','Dunkel']].map(([k,n])=>`<button data-a="look" data-id="${k}" aria-pressed="${look===k}">${n}</button>`).join('')}</div></div><div class="box"><h2>Bank</h2><p>Offener Kredit: <b>${eur(S.loan)}</b> von höchstens 100.000 €. Zinsen: ${eur(S.loan*.0006)} am Tag.</p><div class="acts">${btn('loan',10000,'10.000 € leihen','',S.loan>=100000)}${btn('loan',-10000,'10.000 € tilgen','',S.loan<10000||S.cash<10000)}</div></div>
  <div class="box" style="margin-top:14px"><h2>Ziele</h2>${[['start','Für den Anfang'],['big','Für große Firmen']].map(([k,n])=>`<h3 style="margin:14px 0 8px">${n}, ${have(k)} von ${GOALS[k].length} geschafft</h3>${GOALS[k].map(goalHTML).join('')}`).join('')}</div>
- <div class="box" style="margin-top:14px"><h2>Spielstand</h2><p class="mute">Wird automatisch in diesem Browser gespeichert. Als Datei kannst du ihn sichern oder auf ein anderes Gerät mitnehmen.</p>${fileHTML()}<div class="acts">${S.guide<0?btn('guide','again','Einführung noch einmal lesen'):''}${btn('reset',0,resetArm?'Wirklich alles löschen':'Neues Spiel beginnen')}</div></div></div>
+ <div class="box" style="margin-top:14px"><h2>Spielstand</h2><p class="mute">Wird automatisch in diesem Browser gespeichert${konto?' und in deinem Konto gesichert':''}. Als Datei kannst du ihn sichern oder auf ein anderes Gerät mitnehmen.</p>${fileHTML()}<div class="acts">${S.guide<0?btn('guide','again','Einführung noch einmal lesen'):''}${btn('reset',0,resetArm?'Wirklich alles löschen':'Neues Spiel beginnen')}</div></div></div>
  <div><div class="box" style="margin-bottom:14px"><h2>Maut im Spiel</h2><p class="mute">Je Kilometer, Zwölftonner zahlen die Hälfte: ${Object.entries(LANDS).sort((a,b)=>b[1][0]-a[1][0]).map(([n,[r]])=>n+' '+Math.round(r*100)+' ct').join(', ')}. Fähren, Tunnel und die Öresundbrücke kosten 90 bis 180 € extra.</p></div><div class="box"><h2>Buchungen</h2>${S.ledger.length?`<table><tr><th>Zeit</th><th>Posten</th><th>Betrag</th></tr>${S.ledger.map(([t,w,s])=>`<tr><td class="mute">${clock(t)}</td><td>${ledgerText(w)}</td><td class="${s<0?'bad':'good'}">${s>0?'+':''}${eur(s)}</td></tr>`).join('')}</table>`:'<p>Nach der ersten Lieferung stehen hier deine Einnahmen und Kosten.</p>'}</div></div></div>`}};
 const value=t=>Math.round(TYPES[t.type].price*.5*(t.cond/100)/100)*100;
 
@@ -679,7 +683,7 @@ const alerts=()=>S.drivers.filter(d=>d.ask||d.notice||isSick(d)&&truckOf(d)&&!tr
 let pending=null,fileMsg='';
 const exportText=()=>JSON.stringify({spiel:'rampe7',version:1,stand:S});
 function checkSave(text){let d;try{d=JSON.parse(text)}catch(e){throw Error('Die Datei ist kein lesbarer Spielstand.')}
- if(!d||d.spiel!=='rampe7'||!d.stand)throw Error('Die Datei stammt nicht aus Lenkzeit.');if(d.version!==1)throw Error('Die Datei stammt aus einer neueren Version des Spiels.');
+ if(!d||d.spiel!=='rampe7'||!d.stand)throw Error('Die Datei stammt nicht aus Kilometerfresser.');if(d.version!==1)throw Error('Die Datei stammt aus einer neueren Version des Spiels.');
  const s=d.stand,bad=()=>{throw Error('Der Spielstand in der Datei ist beschädigt.')},has=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k),need=x=>x||bad(),city=n=>need(has(C,n));
  (function scan(v){if(typeof v==='string')need(!/[<>"&`]/.test(v));else if(v&&typeof v==='object')Object.values(v).forEach(scan)})(s);
  for(const k of['t','cash','loan','rep','fuel','id','nr','done'])need(Number.isFinite(s[k]));for(const k of['trucks','drivers','pool','offers','ledger','log'])need(Array.isArray(s[k]));need(s.orders&&typeof s.orders==='object');
@@ -696,7 +700,7 @@ function checkSave(text){let d;try{d=JSON.parse(text)}catch(e){throw Error('Die 
 function pickFile(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>i.files[0]&&readSave(i.files[0]);i.click()}
 async function readSave(file){pending=null;try{if(file.size>5e6)throw Error('Die Datei ist zu groß für einen Spielstand.');pending=checkSave(await file.text());fileMsg=''}catch(e){fileMsg=e.message||'Die Datei ließ sich nicht lesen.'}render()}
 function useSave(){if(!pending)return;const old=S,next=pending;pending=null;const reset=()=>{sel=forT=naming=moving=statWeek=null;region='';closeArm='';resetArm=false;buyAt=S.depots[0].city;drawMap()};
- try{S=next;migrate();reset();render();plan(S.trucks[0]||{queue:[],city:'Frankfurt',wait:0,drive:0,since:0});fileMsg='Spielstand geladen.';sync();liveTraffic()}catch(e){S=old;traffic();reset();fileMsg='Der Spielstand ließ sich nicht laden. Dein bisheriger Stand ist unverändert.'}}
+ try{S=next;migrate();reset();render();plan(S.trucks[0]||{queue:[],city:'Frankfurt',wait:0,drive:0,since:0});fileMsg='Spielstand geladen.';sync();liveTraffic();return true}catch(e){S=old;traffic();reset();fileMsg='Der Spielstand ließ sich nicht laden. Dein bisheriger Stand ist unverändert.'}}
 function fileHTML(){return`<div class="acts">${btn('export',0,'Als Datei speichern','go')}${btn('import',0,'Datei laden')}</div>${pending?`<div class="pick"><b>${clock(pending.t)}</b>, ${eur(pending.cash)}, ${pending.trucks.length} Lkw, ${pending.done} Lieferungen<div class="mute">Beim Laden wird dein aktueller Spielstand ersetzt.</div><div class="acts">${btn('usefile',0,'Diesen Stand laden','go')}${btn('dropfile',0,'Abbrechen')}</div></div>`:''}${fileMsg?`<p style="margin:10px 0 0" role="status">${fileMsg}</p>`:''}`}
 let statWeek=null;
 const openTours=()=>S.offers.filter(o=>o.c).length;
@@ -782,7 +786,7 @@ for(const ev of['pointerdown','keydown'])document.addEventListener(ev,wakeAudio)
 function fitHTML(){if(forTruck())return'';const n=S.offers.length-shown().length;return`<button data-a="onlyfit" data-id="0" aria-pressed="${!!S.onlyFit}">Nur passende</button>${n?`<span class="mute">${n===1?'Ein Frachtbrief':n+' Frachtbriefe'} ausgeblendet</span>`:''}`}
 function render(){dirty=false;const f=document.activeElement?.dataset,key=f?.a&&[f.a,f.id];
  document.getElementById('nav').innerHTML=[['dispo','Disposition'],['vertraege','Verträge'+(openTours()?' ('+openTours()+')':'')],['standorte','Standorte'],['fuhrpark','Fuhrpark'],['fahrer','Fahrer'+(alerts()?' ('+alerts()+')':'')],['kasse','Kasse'],['statistik','Statistik']].map(([k,n])=>`<button data-a="view" data-id="${k}" ${view===k?'aria-current="page"':''}>${n}</button>`).join('');
- document.getElementById('speed').innerHTML=`<button data-a="sound" data-id="0" aria-pressed="${soundOn}" title="Signaltöne für Lieferung, Verspätung und Panne">${soundOn?'Ton an':'Ton aus'}</button>`;
+ document.getElementById('speed').innerHTML=`${ONLINE?`<button data-a="konto">${konto?pureName(konto.name):'Anmelden'}</button>`:''}<button data-a="sound" data-id="0" aria-pressed="${soundOn}" title="Signaltöne für Lieferung, Verspätung und Panne">${soundOn?'Ton an':'Ton aus'}</button>`;
  document.getElementById('dispo').hidden=view!=='dispo';document.getElementById('dispo').style.display=view==='dispo'?'':'none';const pg=document.getElementById('page');pg.hidden=view==='dispo';
  if(region&&region!=='*'&&!depot(region))region='';if(view==='dispo'){drawFor();document.getElementById('regions').innerHTML=[['','Alle Aufträge',shown().length],...(S.contracts.length?[['*','Vertragstouren',S.offers.filter(o=>o.c).length]]:[]),...S.depots.map(d=>[d.city,'Region '+d.city,shown().filter(o=>o.dep===d.city).length])].map(([k,n,c])=>`<button data-a="region" data-id="${k}" aria-pressed="${region===k}">${n} (${c})</button>`).join('');document.getElementById('offers').innerHTML=shown().filter(o=>!region||(region==='*'?o.c:o.dep===region)).sort(offerOrder).map(offerHTML).join('')||(S.onlyFit&&S.offers.length?'<p>Hier passt gerade nichts zu deinen Lkw. Schalte „Nur passende“ aus, um alles zu sehen, oder warte auf neue Fracht.</p>':'')||'<p>Gerade keine Fracht. Stündlich kommt Neues herein.</p>';document.getElementById('fit').innerHTML=fitHTML();document.getElementById('sort').innerHTML=sortHTML();document.getElementById('gantt').innerHTML=gantt();document.getElementById('replan').innerHTML=replanHTML();document.getElementById('backhaul').innerHTML=backHTML();document.getElementById('jams').innerHTML=trafficHTML();document.getElementById('log').innerHTML=S.log.slice(0,7).map(([t,m])=>`<li><span class="mute">${clock(t)}</span><br>${m}</li>`).join('')}
  else{drawing=true;pg.innerHTML=pages[view]();drawing=false}
@@ -796,7 +800,7 @@ const act={guide(v){if(v==='next')S.guide=Math.min(STEPS.length-1,S.guide+1);els
  sign(i){const c=by(S.deals,i);if(!c||S.rep<MINREP[c.perWeek])return;S.deals=S.deals.filter(x=>x!==c);Object.assign(c,{start:S.t,made:0,ok:0,bad:0});S.contracts.push(c);say(`Vertrag mit ${c.client} unterschrieben: ${total(c)} Touren in ${c.weeks} Wochen.`);contractHour()},
  quit(i){const c=by(S.contracts,i);if(!c)return;if(closeArm!=='v'+c.id){closeArm='v'+c.id;return}closeArm='';endContract(c);book('Vertrag gekündigt '+c.client,-c.fine*2);S.rep=Math.max(0,S.rep-4);say(`Du hast den Vertrag mit ${c.client} gekündigt.`)},
  tours(){view='dispo';region='*'},
- export(){const u=URL.createObjectURL(new Blob([exportText()],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`lenkzeit-tag-${day(S.t)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);pending=null;fileMsg='Die Datei sollte jetzt bei deinen Downloads liegen.'},
+ export(){const u=URL.createObjectURL(new Blob([exportText()],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`kilometerfresser-tag-${day(S.t)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);pending=null;fileMsg='Die Datei sollte jetzt bei deinen Downloads liegen.'},
  import(){fileMsg='';pickFile()},usefile(){useSave()},dropfile(){pending=null;fileMsg=''},
  sort(k){const s=sorting();S.sort=!Object.hasOwn(SORTS,k)?null:{k,dir:s&&s.k===k?-s.dir:SORTS[k][1]}},
  mapkind(k){mapKind=k==='bild'?'bild':'osm';tileFail=false;try{localStorage.setItem(KEY+'-karte',mapKind)}catch(e){}drawTiles()},
@@ -835,12 +839,72 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 document.addEventListener('input',e=>{if(e.target.id==='cityfind'){cityFind=e.target.value;filterCities()}});
 const head=document.querySelector('header');new ResizeObserver(()=>{const cut=innerWidth<=900?document.querySelector('h1').offsetHeight+10:0;head.style.top=-cut+'px';document.documentElement.style.scrollPaddingTop=head.offsetHeight-cut+12+'px'}).observe(head);
 let held=false;addEventListener('pointerdown',()=>held=true);addEventListener('pointerup',()=>setTimeout(()=>held=false));addEventListener('pointercancel',()=>held=false);
-load();if(!depot(buyAt))buyAt=S.depots[0].city;drawMap();render();
+let hadSave=false;try{hadSave=!!localStorage.getItem(KEY)}catch(e){}
+load();if(!depot(buyAt))buyAt=S.depots[0].city;
+// Konto: freiwillig. Der Spielstand liegt dann zusätzlich auf dem Server und lässt sich auf jedem Gerät weiterspielen.
+// Das Passwort bleibt im Browser, verschickt wird nur ein daraus gerechneter Schlüssel
+const SERVER='https://kilometerfresser.bulitjbtown.workers.dev/',KK=KEY+'-konto',KG=KEY+'-gast',PASSLEN=10;
+const NETZ={vergeben:'Diesen Spielernamen gibt es schon. Nimm bitte einen anderen.',name:'Der Spielername braucht 3 bis 20 Zeichen: Buchstaben, Ziffern, Binde- oder Unterstrich.',falsch:'Spielername oder Passwort stimmt nicht.',code:'Spielername oder Wiederherstellungscode stimmt nicht.',zuviel:'Zu viele Versuche. Probier es später noch einmal.',voll:'Gerade sind keine neuen Konten möglich, weil alle Plätze belegt sind.',gross:'Der Spielstand ist zu groß für das Konto.',abgemeldet:'Deine Anmeldung gilt nicht mehr. Melde dich bitte neu an.',netz:'Der Server ist gerade nicht erreichbar. Prüf deine Internetverbindung und versuch es noch einmal.'};
+let konto=null,kontoReady=false,kontoNote='',elsewhere=false,sending=null,lastSent='',pushWait=0,hiddenAt=0,pulling=false;
+try{konto=JSON.parse(localStorage.getItem(KK))}catch(e){}if(!ONLINE||typeof konto?.token!=='string')konto=null;
+const pureName=n=>String(n).replace(/[^\p{L}\p{N}_-]/gu,''),pause=ms=>new Promise(q=>setTimeout(q,ms));
+async function call(path,body,token){let r,d=null;try{const text=JSON.stringify(body||{});r=await fetch(SERVER+path,{method:'POST',headers:{'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:text,keepalive:text.length<5e4,signal:AbortSignal.timeout(12000)});d=await r.json()}catch(e){}
+ if(r?.ok&&d)return d;const e=Error(NETZ[d?.fehler]||NETZ.netz);e.code=d?.fehler||'netz';throw e}
+async function passKey(name,pass){const enc=new TextEncoder(),k=await crypto.subtle.importKey('raw',enc.encode(pass.normalize('NFKC')),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('kilometerfresser:'+name.trim().normalize('NFC').toLowerCase()),iterations:600000},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function setKonto(k){konto=k;try{k?localStorage.setItem(KK,JSON.stringify(k)):localStorage.removeItem(KK)}catch(e){}}
+// Ein Stand vom Server wird genauso geprüft wie eine Datei
+function adopt(text){pending=checkSave('{"spiel":"rampe7","version":1,"stand":'+text+'}');const ok=useSave();fileMsg='';if(!ok)throw Error('Der Spielstand aus deinem Konto ließ sich nicht laden.');away=null;save()}
+function kontoFail(e){if(e.code==='abgemeldet'){setKonto(null);kontoReady=elsewhere=false;toast(e.message)}else if(e.code==='woanders')elsewhere=true;else kontoNote=e.code==='gross'?e.message:'Gerade nicht mit dem Konto verbunden. Du kannst weiterspielen, gesichert wird später.';veil();render()}
+async function push(){while(sending)await sending;if(!konto||!kontoReady||elsewhere)return false;const stand=JSON.stringify(S),token=konto.token;if(stand===lastSent)return true;
+ let fail=null;sending=(async()=>{try{await call('save',{stand},token)}catch(e){if(e.code!=='warte')throw e;await pause(1800);await call('save',{stand},token)}})().catch(e=>{fail=e});await sending;sending=null;
+ if(konto?.token!==token)return false;if(fail){kontoFail(fail);return false}lastSent=stand;kontoNote='Zuletzt gesichert um '+stamp(new Date()).slice(-5)+' Uhr.';return true}
+const pushSoon=()=>{if(konto&&!pushWait)pushWait=setTimeout(()=>{pushWait=0;push()},10000)};
+// Holt beim Öffnen den neuesten Stand und übernimmt den Platz. Nur wenn zuletzt ein anderes Gerät gesichert hat, wird ersetzt
+async function pull(){if(!konto||pulling)return;pulling=true;const token=konto.token,late=setTimeout(()=>veil('Dein Spielstand wird geholt …'),300);
+ try{const r=await call('load',{all:!hadSave},token);if(konto?.token!==token)return;if(r.stand!==null){adopt(r.stand);if(kontoReady||hadSave)toast('Weiter geht es mit dem neuesten Stand aus deinem Konto.')}hadSave=kontoReady=true;elsewhere=false;kontoNote='Mit deinem Konto verbunden.'}
+ catch(e){if(konto?.token===token){if(e.code)kontoFail(e);else{kontoReady=false;kontoNote=e.message}}}
+ finally{clearTimeout(late);pulling=false;veil();render()}}
+function veil(wait){const v=document.getElementById('veil');v.hidden=!wait&&!elsewhere;if(!v.hidden)v.innerHTML=`<div class="box" style="max-width:420px">${wait?`<p style="margin:0" role="status">${wait}</p>`:`<h2>Du spielst gerade auf einem anderen Gerät</h2><p>Hier ist deshalb Pause, damit sich die Spielstände nicht in die Quere kommen.</p><button class="go" data-a="hier">Hier weiterspielen</button>`}</div>`}
+async function kontoLeave(){if(!elsewhere&&!await push()){if(!konto)return;throw Error('Deine letzten Schritte sind noch nicht im Konto gesichert. Versuch es gleich noch einmal, wenn du wieder verbunden bist.')}
+ try{await call('logout',{},konto.token)}catch(e){}let guest=null;try{guest=localStorage.getItem(KG);localStorage.removeItem(KG)}catch(e){}
+ kontoReady=elsewhere=false;kontoNote=lastSent='';let ok=false;if(guest)try{adopt(guest);ok=true}catch(e){}if(!ok)act.reset2();save();setKonto(null);veil();toast('Du bist abgemeldet.')}
+let kontoView='login',kontoErr='',kontoBusy=false,kontoCode='',kontoName='';
+const dlg=document.getElementById('konto'),field=(id,label,type,auto,more='')=>`<label>${label}<br><input type="${type}" name="${id}" autocomplete="${auto}" required ${more}></label>`,
+ nameField=()=>field('name','Spielername','text','username',`maxlength="20" autocapitalize="none" spellcheck="false" value="${pureName(kontoName)}"`),passField=(label,fresh)=>field('pass',label,'password',fresh?'new-password':'current-password',`maxlength="200"${fresh?` minlength="${PASSLEN}"`:''}`)+'<label class="show"><input type="checkbox" id="showpass"> Passwort zeigen</label>',
+ swap=(v,t)=>`<button type="button" data-a="kontoview" data-id="${v}">${t}</button>`;
+const KV={login:()=>['Anmelden',`<p>Spiel deine Firma auf jedem Gerät weiter.</p>${nameField()}${passField('Passwort')}`,'Anmelden',swap('neu','Neues Konto anlegen')+swap('code','Passwort vergessen')],
+ neu:()=>['Neues Konto anlegen',`<p>Deine jetzige Firma${S.firm?' „'+S.firm+'“':''} zieht mit um. Eine E-Mail-Adresse brauchst du nicht.</p>${nameField()}${passField(`Passwort, mindestens ${PASSLEN} Zeichen`,true)}<p class="mute">Nimm ein Passwort, das du nirgendwo sonst benutzt. Auf einem Server in der EU liegen dein Spielername, ein Prüfwert deines Passworts und dein Spielstand. Deine IP-Adresse wird zum Schutz vor Missbrauch unkenntlich gemacht und höchstens zwei Tage gemerkt. Dein Konto kannst du jederzeit löschen.</p>`,'Konto anlegen',swap('login','Ich habe schon ein Konto')],
+ code:()=>['Passwort vergessen',`<p>Mit deinem Wiederherstellungscode vergibst du ein neues Passwort. Alle Geräte werden dabei abgemeldet.</p>${nameField()}${field('code','Wiederherstellungscode','text','off','maxlength="40" autocapitalize="characters" spellcheck="false"')}${passField(`Neues Passwort, mindestens ${PASSLEN} Zeichen`,true)}`,'Passwort ändern',swap('login','Zurück')],
+ zeig:()=>['Dein Wiederherstellungscode',`<p>Schreib ihn auf oder mach ein Foto. Er ist der einzige Weg zurück, falls du dein Passwort vergisst, und wird nur dieses eine Mal gezeigt.</p><p class="code">${kontoCode}</p>`,'Ich habe ihn notiert',`<button type="button" data-a="kontocopy">Code kopieren</button>`],
+ konto:()=>['Dein Konto',`<p>Angemeldet als <b>${pureName(konto?.name)}</b>.</p><p>${kontoNote}</p>`,'Abmelden',swap('weg','Konto löschen')],
+ weg:()=>['Konto löschen',`<p>Dein Konto und der Spielstand auf dem Server werden endgültig gelöscht. In diesem Browser kannst du ohne Konto weiterspielen.</p>${passField('Zur Sicherheit dein Passwort')}`,'Endgültig löschen',swap('konto','Zurück')]};
+function drawKonto(){const[t,b,go,more]=KV[kontoView]();dlg.innerHTML=`<form><h2 id="kontotitle">${t}</h2>${b}<p class="bad" role="alert" id="kontoerr">${kontoErr}</p><div class="acts"><button class="go" type="submit">${go}</button>${more}${kontoView==='zeig'?'':'<button type="button" data-a="kontoclose">Schließen</button>'}</div></form>`}
+function openKonto(v){kontoView=v;kontoErr='';drawKonto();if(!dlg.open)dlg.showModal();dlg.querySelector('input:not([type=checkbox])')?.focus()}
+const KDO={async login(f){const r=await call('login',{name:f.name,pass:await passKey(f.name,f.pass)}),l=await call('load',{all:true},r.token),guest=JSON.stringify(S);adopt(l.stand);try{localStorage.setItem(KG,guest)}catch(e){}signIn(r);dlg.close();view='dispo';toast('Willkommen zurück, '+pureName(r.name)+'!')},
+ async neu(f){const r=await call('register',{name:f.name,pass:await passKey(f.name,f.pass),stand:JSON.stringify(S)});signIn(r);showCode(r.code)},
+ async code(f){const r=await call('recover',{name:f.name,code:f.code,pass:await passKey(f.name,f.pass)});showCode(r.code);const l=await call('load',{all:true},r.token),guest=JSON.stringify(S);adopt(l.stand);if(!konto)try{localStorage.setItem(KG,guest)}catch(e){}signIn(r)},
+ async zeig(){kontoCode='';dlg.close()},async konto(){await kontoLeave();dlg.close()},
+ async weg(f){await call('remove',{pass:await passKey(konto.name,f.pass)},konto.token);setKonto(null);kontoReady=elsewhere=false;try{localStorage.removeItem(KG)}catch(e){}dlg.close();toast('Dein Konto ist gelöscht.')}};
+function signIn(r){save();setKonto({name:pureName(r.name),token:r.token});hadSave=kontoReady=true;elsewhere=false;lastSent='';kontoNote='Mit deinem Konto verbunden.'}
+function showCode(c){kontoCode=String(c).replace(/[^A-Z0-9-]/g,'');kontoView='zeig';kontoErr='';drawKonto()}
+dlg.addEventListener('submit',async e=>{e.preventDefault();if(kontoBusy)return;const v=kontoView,f=Object.fromEntries(new FormData(e.target)),b=e.target.querySelector('[type=submit]'),t=b.textContent;if(f.name!==undefined)kontoName=f.name;
+ kontoErr='';kontoBusy=true;b.disabled=true;b.textContent='Einen Moment …';try{if((v==='login'||v==='neu'||v==='code')&&!/^[\p{L}\p{N}_-]{3,20}$/u.test(f.name.trim().normalize('NFC')))throw Error(NETZ.name);await KDO[v](f)}catch(x){kontoErr=x.message||NETZ.netz;const p=document.getElementById('kontoerr');if(p)p.textContent=kontoErr;if(kontoView!==v)toast(kontoErr)}
+ kontoBusy=false;b.disabled=false;b.textContent=t;render()});
+dlg.addEventListener('cancel',e=>{if(kontoView==='zeig'||kontoBusy)e.preventDefault()});dlg.addEventListener('change',e=>{if(e.target.id==='showpass')dlg.querySelector('[name=pass]').type=e.target.checked?'text':'password'});
+function kontoHTML(){return ONLINE?`<div class="box" style="margin-bottom:14px"><h2>Dein Konto</h2>${konto?`<p>Angemeldet als <b>${pureName(konto.name)}</b>. ${kontoNote}</p><div class="acts">${btn('konto','','Konto verwalten')}</div>`:`<p>Mit einem Konto spielst du deine Firma auf jedem Gerät weiter.</p><div class="acts">${btn('konto','neu','Konto anlegen','go')}${btn('konto','login','Anmelden')}</div>`}</div>`:''}
+Object.assign(act,{konto(v){openKonto(konto?'konto':v||'login')},kontoview(v){if(!kontoBusy){kontoName=dlg.querySelector('[name=name]')?.value||kontoName;openKonto(v)}},kontoclose(){if(!kontoBusy)dlg.close()},hier(){elsewhere=false;pull()},
+ kontocopy(){navigator.clipboard?.writeText(kontoCode).then(()=>document.getElementById('kontoerr').textContent='',()=>{document.getElementById('kontoerr').textContent='Kopieren ging nicht. Schreib den Code bitte ab.'})}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-a]')&&!dlg.contains(e.target))pushSoon()});document.addEventListener('input',e=>{if(!dlg.contains(e.target))pushSoon()});
+setInterval(()=>{if(konto&&!elsewhere&&!document.hidden)kontoReady?push():pull()},5*6e4);
+addEventListener('visibilitychange',()=>{if(!konto)return;if(document.hidden){hiddenAt=Date.now();push()}else if(!kontoReady||Date.now()-hiddenAt>15000)pull()});
+addEventListener('online',()=>{if(konto&&!kontoReady)pull()});
+addEventListener('storage',e=>{if(e.key===KK)location.reload()});
+drawMap();render();
 addEventListener('pagehide',save);
 // Jede Sekunde mit der echten Uhr abgleichen. Läuft das Spiel in zwei Tabs, gilt der zuletzt gespeicherte Stand
 function tick(){const t=S.t;sync();stats();if(S.t!==t||S.over)save();if(dirty&&!held&&!typing())render()}
 addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const n=JSON.parse(e.newValue);if(!n?.trucks)return;S=n;traffic();if(!depot(buyAt))buyAt=S.depots[0].city;if(!typing()){drawMap();render()}}catch(x){}});
 addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
-tick();save();setInterval(tick,1000);setInterval(drawNight,5*6e4);liveTraffic();setInterval(liveTraffic,10*6e4);</script>
+tick();save();setInterval(tick,1000);setInterval(drawNight,5*6e4);liveTraffic();setInterval(liveTraffic,10*6e4);if(konto)pull();</script>
 </body>
 </html>
