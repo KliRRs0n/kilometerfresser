@@ -365,7 +365,7 @@ const merc=l=>Math.log(Math.tan(Math.PI/4+l*rad/2))/rad,xy=n=>[(C[n][1]+11)*960/
 
 // Kaufpreise: Richtwerte für Neufahrzeuge ohne Mehrwertsteuer, nach Händlerangeboten und Fachpresse Ende 2026. Schwerlast, starke Zugmaschine, Kipper und Zwölftonner sind geschätzt
 // Spielspaß-Faktor auf alle Frachtpreise. S.mal ist der Faktor, mit dem die Fracht im Spielstand gerechnet wurde
-const PREIS=1.5;
+const PREIS=2.5;
 const TYPES={plane:{n:'Planenzug',cap:24,l:28,price:142000},kuehl:{n:'Kühlzug',cap:21,l:32,price:184000},klein:{n:'Zwölftonner',cap:6,l:19,price:75000},
  kipper:{n:'Kippsattel',cap:27,l:31,price:154000,spec:1},tank:{n:'Tankzug',cap:25,l:30,price:187000,spec:1},auto:{n:'Autotransporter',cap:18,l:33,price:207000,spec:1},tief:{n:'Tieflader',cap:38,l:42,price:197000,spec:1}};
 // Zugmaschine und Auflieger sind eigene Fahrzeuge. t.type ist der Typ des angekuppelten Aufliegers, 'solo' heißt ohne. TYPES.price gilt für den ganzen Zug
