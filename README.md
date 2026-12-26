@@ -8,4 +8,4 @@ Daten: Karte © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyri
 
 Die Konten laufen auf einem Cloudflare Worker mit D1-Datenbank, der Code liegt in `server/`.
 
-Die Lkw-Fotos in `bilder/` stammen von Wikimedia Commons und stehen unter Creative-Commons-Lizenzen. Fotografen, Lizenzen und Links stehen im Spiel unter Fuhrpark, Bildnachweis. Die Fotos sind zugeschnitten und verkleinert, Kennzeichen und einzelne Aufschriften sind unkenntlich gemacht.
+Die Fahrzeugbilder in `bilder/` sind mit KI erstellt (Google Gemini) und zeigen keine echten Fahrzeuge.
