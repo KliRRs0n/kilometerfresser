@@ -1,12 +1,53 @@
 # Cargo Empire
 
-Führe deine eigene Spedition quer durch Europa, in echter Zeit. Läuft direkt im Browser, der Spielstand bleibt auf deinem Gerät. Mit einem freiwilligen Konto spielst du auf jedem Gerät weiter.
+![Cargo Empire: Deine Spedition. Echte Zeit. Ganz Europa.](bilder/titel.jpg)
 
-Spielen: https://klirrs0n.github.io/kilometerfresser/
+Cargo Empire ist ein kostenloses Speditionsspiel für den Browser. Du fängst mit 500.000 € Startgeld und einem Lkw an und baust daraus deine eigene Spedition auf. Alles läuft in echter Zeit, auch wenn du gerade nicht im Spiel bist.
 
-Unterstützen: https://ko-fi.com/pxpaule
+**[Jetzt spielen](https://klirrs0n.github.io/kilometerfresser/)** · [Spendier mir einen Kaffee](https://ko-fi.com/pxpaule)
 
-Daten: Karte © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), Satellitenansicht [EOxCloudless](https://cloudless.eox.at) von EOX IT Services GmbH (enthält veränderte Copernicus-Sentinel-Daten 2016 und 2017, CC BY 4.0), Geländeansicht [OpenTopoMap](https://opentopomap.org) (CC-BY-SA), Grenzen und Straßennetz von Natural Earth, Verkehrsmeldungen für Deutschland von der Autobahn GmbH, Dieselpreise aus dem Weekly Oil Bulletin der EU-Kommission. Außerhalb der EU sind sie geschätzt, Ausgangspunkt ist GlobalPetrolPrices vom 21.12.2026.
+## Das kannst du jetzt schon alles machen
+
+### 🗺️ Karte und Verkehr
+
+- Echte Europakarte mit über 100 Städten, zoombar bis auf Ortsebene
+- Umschalten zwischen Straßen, Satellit und Gelände
+- Lkw fahren auf echten Straßen, mit Maut und Dieselpreisen je Land
+- Echte Verkehrsmeldungen für Deutschland, im übrigen Europa nachgestellt
+
+### 📦 Aufträge
+
+- Fracht suchen, filtern und passend zum Lkw annehmen
+- Touren vorausplanen und Rückfracht finden
+- Eilaufträge und feste Verträge mit Stammkunden
+
+### 🚛 Fuhrpark
+
+- Fünf Zugmaschinen und sechs Auflieger, einzeln kaufen und kombinieren, dazu ein Zwölftonner
+- Werkstatt mit Umbauten, zum Beispiel Spritsparreifen oder größerer Tank
+- Lkw benennen und in deiner Farbe lackieren
+
+### 🏢 Firma
+
+- Firmensitz frei wählen, vom Einzelunternehmen bis zur AG
+- Weitere Standorte eröffnen und ausbauen
+- Personal einstellen und Werbung schalten
+- Finanzübersicht, Rechnungen, Kredite und Geldanlage
+- 77 Erfolge, jeder mit Geldbonus
+
+### 👥 Zusammen spielen
+
+- Spielerliste und Chat
+- Gemeinschaftsfirma mit bis zu acht Leuten
+- Freunden im Spiel Geld leihen
+
+Du kannst sofort loslegen, auch ohne Konto. Dann bleibt der Spielstand auf deinem Gerät. Mit einem kostenlosen Konto spielst du auf jedem Gerät weiter und triffst andere Spieler. Eine E-Mail-Adresse ist dafür nicht nötig.
+
+Das Spiel ist noch jung und wird ständig erweitert. Dir fällt etwas auf oder dir fehlt etwas? Schreib es gern in die [Issues](https://github.com/KliRRs0n/kilometerfresser/issues).
+
+## Daten und Technik
+
+Karte © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), Satellitenansicht [EOxCloudless](https://cloudless.eox.at) von EOX IT Services GmbH (enthält veränderte Copernicus-Sentinel-Daten 2016 und 2017, CC BY 4.0), Geländeansicht [OpenTopoMap](https://opentopomap.org) (CC-BY-SA), Grenzen und Straßennetz von Natural Earth, Verkehrsmeldungen für Deutschland von der Autobahn GmbH, Dieselpreise aus dem Weekly Oil Bulletin der EU-Kommission. Außerhalb der EU sind sie geschätzt, Ausgangspunkt ist GlobalPetrolPrices vom 21.12.2026.
 
 Die Konten laufen auf einem Cloudflare Worker mit D1-Datenbank, der Code liegt in `server/`.
 
