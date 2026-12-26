@@ -1,8 +1,8 @@
 # Cargo Empire
 
-![Cargo Empire: Deine Spedition. Echte Zeit. Ganz Europa.](bilder/titel.jpg)
+![Cargo Empire: Deine Spedition. Deine Lkw. Ganz Europa.](bilder/titel.jpg)
 
-Cargo Empire ist ein kostenloses Speditionsspiel für den Browser. Du fängst mit 500.000 € Startgeld und einem Lkw an und baust daraus deine eigene Spedition auf. Alles läuft in echter Zeit, auch wenn du gerade nicht im Spiel bist.
+Cargo Empire ist ein kostenloses Speditionsspiel für den Browser. Du fängst mit 500.000 € Startgeld und einem Lkw an und baust daraus deine eigene Spedition auf. Eine Spielstunde dauert zwei Minuten, und deine Lkw fahren auch weiter, wenn du gerade nicht im Spiel bist.
 
 **[Jetzt spielen](https://klirrs0n.github.io/kilometerfresser/)** · [Spendier mir einen Kaffee](https://ko-fi.com/pxpaule)
 
@@ -31,7 +31,7 @@ Cargo Empire ist ein kostenloses Speditionsspiel für den Browser. Du fängst mi
 
 - Firmensitz frei wählen, vom Einzelunternehmen bis zur AG
 - Weitere Standorte eröffnen und ausbauen
-- Personal einstellen und Werbung schalten
+- Personal einstellen, per Anzeige sofort neue Leute finden und Werbung schalten
 - Finanzübersicht, Rechnungen, Kredite und Geldanlage
 - 77 Erfolge, jeder mit Geldbonus
 
