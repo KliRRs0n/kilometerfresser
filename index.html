@@ -583,7 +583,7 @@ function findNote(n){if(!fromFind.trim())return'';const c=cityLike(fromFind);if(
 // Region einer Niederlassung: alles, was in ihrem Umkreis startet, dazu ihre Stammkunden
 const LOCAL=d=>2+d.lvl*2+(leadOf(d.city)?.skill||0)*2,fillLocal=()=>S.depots.forEach(d=>{for(let n=S.offers.filter(o=>o.dep===d.city).length;n<LOCAL(d);n++)offer(d.city)});
 const zones={},inRegion=(o,c)=>o.dep===c||(zones[c]=zones[c]||new Set(area(c))).has(o.from);
-const FRACHT={fix:180,km:.7,t:.02},rateOf=(a,b,tons,x)=>{const w=path(a,b);return FRACHT.fix+.8*tollOf(w.p)+w.km*(FRACHT.km+EUDIESEL*.3+tons*FRACHT.t)*x};
+const FRACHT={fix:180,km:1.12,t:.02},rateOf=(a,b,tons,x)=>{const w=path(a,b);return FRACHT.fix+.8*tollOf(w.p)+w.km*(FRACHT.km+EUDIESEL*.3+tons*FRACHT.t)*x};
 function offer(dep,want,start){const near=start?[start]:dep?area(dep):S.trucks.length&&Math.random()<.6?names.filter(n=>path(pick(S.trucks).city,n).km<600):names,from=pick(near),to=pick(names.filter(n=>n!==from&&path(from,n).km<1700));
  const{g,type,x:f,tons}=cargo(want,.35);
  const client=pickClient(),km=path(from,to).km,pay=Math.round(rateOf(from,to,tons,f)*(1+(happy(client)-50)/1000)*rnd(.88,1.15)*(dep?1.15:1)*(.9+S.rep/500)*(1+(S.fame||0)/1000)/10)*10;
