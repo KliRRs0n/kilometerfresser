@@ -604,7 +604,7 @@ function truckArt(k,c='var(--blau)',cls='art'){if(k==='van')return vanArt(c,cls)
  <path d="M239 30Q243 13 262 15L279 27Z" fill="${c}"/><path d="M239 30Q243 13 262 15L279 27Z" fill="#fff" opacity=".18"/><path d="M238 88V33Q238 26 246 26H276Q284 26 288 36L298 62V88Z" fill="${c}"/><path d="M238 88V76H298V88Z" fill="#000" opacity=".22"/><path d="M262 35H275Q280 35 283 43L290 61H262Z" fill="#bfe0ec"/><path d="M266 35L278 61H270L262 44V35Z" fill="#fff" opacity=".45"/><path d="M260 33V78H291" fill="none" stroke="#000" stroke-width="1.2" opacity=".35"/><rect x="264" y="66" width="7" height="2.5" rx="1" fill="#1c2022"/><path d="M285 38H294V52H289Z" fill="#1c2022"/><rect x="292" y="69" width="7" height="8" rx="2" fill="#ffe9a0"/><rect x="236" y="86" width="65" height="8" rx="2" fill="#2a3033"/><rect x="292" y="86" width="9" height="8" rx="2" fill="#98a4a8"/>
  ${(k==='tandem'?[48,75,158]:rigid?[134]:[...(k==='solo'?[]:tr),216]).map(x=>wheel(x,k==='tief'&&x<200?10.5:13)).join('')}${wheel(278)}</svg>`}
 // KI-Bilder (Hinweis im Fuhrpark). Lädt eins nicht, kommt die Zeichnung.
-const fotoWeg=new Set(['container','silo']),fotoName=k=>MODELS[k]?.n||TRAILERS[k]||TYPES[k].n;
+const fotoWeg=new Set(),fotoName=k=>MODELS[k]?.n||TRAILERS[k]||TYPES[k].n;
 const pic=k=>fotoWeg.has(k)?truckArt(MODELS[k]?'solo':k):`<img src="bilder/hof${k}.jpg" data-foto="${k}" width="800" height="600" alt="${fotoName(k)}">`,truckPic=k=>`<div class="foto">${pic(k)}</div>`;
 // Eigener Lkw: links das Fahrzeug, rechts der Auflieger, darunter Firmenname und Lkw-Farbe
 // Kilometerzähler: t.km zählt seit der letzten Restaurierung (davon hängt der Zustand ab), t.old alles davor, t.kmd den laufenden Spieltag
