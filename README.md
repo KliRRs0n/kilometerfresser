@@ -28,6 +28,7 @@ Cargo Empire ist ein kostenloses Speditionsspiel für den Browser. Du fängst mi
 - Gigaliner mit 25,25 m, nur für Strecken durch freigegebene Länder
 - Werkstatt mit Umbauten, zum Beispiel Spritsparreifen oder größerer Tank
 - Mitgliedschaft im Pannendienst: schnellere Hilfe und weniger Kosten, wenn ein Lkw liegen bleibt
+- Zeit vorspulen, 5-mal oder 20-mal so schnell, außer in einer Gemeinschaftsfirma
 - Lkw benennen, mit eigenem Kennzeichen versehen und in jeder Farbe lackieren
 
 ### 🏢 Firma
