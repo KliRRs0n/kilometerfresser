@@ -23,7 +23,7 @@ Cargo Empire ist ein kostenloses Speditionsspiel für den Browser. Du fängst mi
 
 ### 🚛 Fuhrpark
 
-- Fünf Zugmaschinen und sechs Auflieger, einzeln kaufen und kombinieren, dazu Transporter, Zwölftonner und Tandemzug
+- Fünf Zugmaschinen und neun Auflieger, einzeln kaufen und kombinieren, dazu Transporter, Zwölftonner und Tandemzug
 - Gigaliner mit 25,25 m, nur für Strecken durch freigegebene Länder
 - Werkstatt mit Umbauten, zum Beispiel Spritsparreifen oder größerer Tank
 - Lkw benennen, mit eigenem Kennzeichen versehen und in jeder Farbe lackieren
