@@ -10,7 +10,7 @@ Cargo Empire ist ein kostenloses Speditionsspiel für den Browser. Du fängst mi
 
 ### 🗺️ Karte und Verkehr
 
-- Echte Weltkarte mit 560 Städten in über 120 Ländern auf allen bewohnten Kontinenten, zoombar bis auf Ortsebene
+- Echte Weltkarte mit 564 Städten in über 120 Ländern auf allen bewohnten Kontinenten, zoombar bis auf Ortsebene
 - Fernfahrten rund um die Welt, zwischen den Kontinenten geht der Lkw aufs Schiff
 - Umschalten zwischen Straßen, Satellit und Gelände
 - Lkw fahren auf echten Straßen, mit Maut und Dieselpreisen je Land, die jeden Spieltag um den echten Preis schwanken
