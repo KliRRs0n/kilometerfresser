@@ -30,6 +30,7 @@ Cargo Empire ist ein kostenloses Speditionsspiel für den Browser. Du fängst mi
 - Mitgliedschaft im Pannendienst: schnellere Hilfe und weniger Kosten, wenn ein Lkw liegen bleibt
 - Zeit vorspulen, 5-mal oder 20-mal so schnell, außer in einer Gemeinschaftsfirma
 - Klick auf einen Lkw auf der Karte: geladene Fracht, Ziel und Ankunft auf einen Blick
+- Kleine Meldungsfenster, wenn etwas passiert, zum Beispiel eine Lieferung oder eine Panne
 - Lkw benennen, mit eigenem Kennzeichen versehen und in jeder Farbe lackieren
 
 ### 🏢 Firma
